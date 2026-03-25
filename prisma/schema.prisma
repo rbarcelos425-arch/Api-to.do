@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        Int        @id @default(autoincrement())
+  name      String
+  email     String     @unique
+  password  String
+  createdAt DateTime   @default(now())
+  
+  todos     TodoList[]
+}
+
+model TodoList {
+  id       Int     @id @default(autoincrement())
+  userId   Int     
+  task     String
+  finished Boolean @default(false)
+  
+  user     User    @relation(fields: [userId], references: [id])
+}
+
+//Configurações (generator e datasource)
+// generator: Diz ao Prisma para gerar o código (Client) que é usado lá no prisma.ts. O output indica que ele está criando esses arquivos em uma pasta específica.
+
+// datasource: Avisa que o banco de dados que você escolheu usar é o SQLite.
